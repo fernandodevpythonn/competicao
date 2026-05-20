@@ -1,42 +1,98 @@
-import { useEffect, useState } from "react";
+import {BrowserRouter, Routes, Route, Navigate, useLocation} from "react-router-dom"
+import { useState } from "react"
 
 import Login from "./pages/Login"
-
 import Guests from "./pages/Guests"
+import GuestForm from "./pages/GuestForm"
+import Menu from "./pages/Menu"
 
-function App(){
-  const [token, setToken] = useState(null)
-  
-  useEffect(() => {
-    const savedToken = localStorage.getItem("token")
-
-    if (savedToken){
-      setToken(savedToken)
-    }
-  }, [])
-
+function AppContent(){
+  const location = useLocation()
+  const [token, setToken] = useState(()=>{
+    return localStorage.getItem("token")
+  })
   function handleLogin(jwt){
+    localStorage.setItem("token", jwt)
     setToken(jwt)
   }
-
-  function logout() {
+  function logout(){
     localStorage.removeItem("token")
-
     setToken(null)
   }
-
+  if (token === undefined){
+    return null
+  }
   return (
-    <div>
-      {!token ? (
-        <Login onLogin={handleLogin} />
-      ) : (
-        <>
-          <Guests />
-        </>
-      )}
+    <>
+      {token && location.pathname !== "/login" && location.pathname !== "/checkin" && <Menu/>}
+      <Routes>
+          <Route
+          path="/login"
+          element={<Login onlogin={handleLogin}/>}
+          />
 
-    </div>
+          <Route
+          path="/"
+          element={
+            <Navigate
+              to={token ? "/dashboard" : "/login"}
+              replace
+            />
+          }
+          />
+
+          <Route
+          path="/guests"
+          element={
+            token ? (
+              <Guests onLogout={logout}/>
+            ): (
+              <Navigate to="/login" replace />
+            )
+          }
+          />
+
+          <Route
+            path="/guests/new"
+            element={
+              token ? (
+                <GuestForm/>
+              ) : (
+                <Navigate to="/login" replace/>
+              )
+            }
+          />
+
+          <Route
+          path="/guests/edit/:id"
+          element={
+            token ? (
+              <GuestForm/>
+            ): (
+              <Navigate to="/login" replace/>
+            )
+          }
+          />
+
+          <Route
+            path="/checkin"
+            element={
+              token ? (
+                <checkin/>
+              ) : (
+                <Navigate to="/login" replace/>
+              )
+            }
+          />
+      </Routes>
+    </>
   )
 }
 
-export default App
+export default function App(){
+  return (
+    <BrowserRouter>
+      <AppContent/>
+    </BrowserRouter>
+  )
+}

@@ -44,10 +44,11 @@ export default function Guests(){
             )}
             <div className="guests-list">
                 {guests.map((g)=>(
-                    <div key={g.id_convidado} className="guest-card">
-                      <div className="guest-name">{g.nome}</div>
+                    <div key={g.idconvidado} className="guest-card">
+                      <div className="guest-name">Nome: {g.nome}</div>
+                      <p className="guest-text">id: {g.idconvidado}</p>
                       <p className="guest-text">email: {g.email}</p>
-                      <p className="guest-text">cpf: {g.cpf}</p>
+                      <p className="guest-text">Perfil: {g.perfil}</p>
                     </div>
                 ))}
             </div>
