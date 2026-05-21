@@ -12,7 +12,7 @@ export default function Dashboard(){
 
     async function loadData(){
         try{
-            const res = await API.guest.get("/guests?event_id=1")
+            const res = await API.guest.get("/guests?idevento=1")
             setGuests(res.data)
         } catch(err){
             console.log(err.response?.data)
@@ -23,8 +23,8 @@ export default function Dashboard(){
     }
     
     const total = guests.length
-    const confirmados = guests.filter(g=> g.status == "confirmado").length
-    const pendentes = guests.filter(g=>g.status === "pendente").length
+    const confirmados = guests.filter(g=> g.status === "confirmado").length
+    const pendentes = guests.filter(g=> g.status === "pendente").length
 
     return (
         <div className="dashboard-container">

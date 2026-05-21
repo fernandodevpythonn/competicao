@@ -1,10 +1,11 @@
 import {BrowserRouter, Routes, Route, Navigate, useLocation} from "react-router-dom"
 import { useState } from "react"
-
 import Login from "./pages/Login"
 import Guests from "./pages/Guests"
 import GuestForm from "./pages/GuestForm"
 import Menu from "./pages/Menu"
+import Dashboard from "./pages/Dashboard"
+import Checkin from "./pages/Checkin"
 
 function AppContent(){
   const location = useLocation()
@@ -30,7 +31,6 @@ function AppContent(){
           path="/login"
           element={<Login onlogin={handleLogin}/>}
           />
-
           <Route
           path="/"
           element={
@@ -40,7 +40,16 @@ function AppContent(){
             />
           }
           />
-
+          <Route
+          path="/dashboard"
+          element={
+            token ? (
+              <Dashboard/>
+            ) : (
+              <Navigate to="/login" replace/>
+            )
+          }
+          />
           <Route
           path="/guests"
           element={
@@ -78,7 +87,7 @@ function AppContent(){
             path="/checkin"
             element={
               token ? (
-                <checkin/>
+                <Checkin/>
               ) : (
                 <Navigate to="/login" replace/>
               )

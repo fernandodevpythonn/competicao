@@ -1,9 +1,11 @@
 import { useState } from "react"
+import { useNavigate } from "react-router-dom"
 import { API } from "../services/api"
 
 import "./Login.css"
 
 export default function Login({onlogin}){
+    const navigate = useNavigate()
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
 
@@ -17,6 +19,7 @@ export default function Login({onlogin}){
         const token = res.data.token || res.data.acess_token
         localStorage.setItem("token", token)
         onlogin(token)
+        navigate("/guests")
       } catch (err) {
         console.log(err.response?.data)
         alert("erro no login")
@@ -27,7 +30,6 @@ export default function Login({onlogin}){
         <div className="login-container">
             <form onSubmit={handleLogin} className="login-form">
                 <h1 className="login-title">Login</h1>
-                <title>Sistema de convidados</title>
                 <input
                     className="login-input"
                     placeholder="email"
