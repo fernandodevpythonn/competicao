@@ -35,7 +35,7 @@ function AppContent(){
           path="/"
           element={
             <Navigate
-              to={token ? "/dashboard" : "/login"}
+              to={token ? "/guests" : "/login"}
               replace
             />
           }

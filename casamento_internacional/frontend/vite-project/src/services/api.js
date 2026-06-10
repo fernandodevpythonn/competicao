@@ -17,5 +17,6 @@ const createAPI = (baseURL) => {
 export const API = {
     auth: createAPI("http://localhost:5001"),
     guest: createAPI("http://localhost:5005"),
-    checkin: createAPI("http://localhost:5003")
+    checkin: createAPI("http://localhost:5004"),
+    user: createAPI("http://localhost:5003")
 }
